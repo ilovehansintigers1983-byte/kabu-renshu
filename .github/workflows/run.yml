@@ -1,6 +1,10 @@
 name: 練習売買
 on:
-  # 定期実行はClaudeの定期実行（平日 9:20・11:20・13:20・15:20）が行う。GitHubの定期実行は遅れ・抜けが多かったので外した（2026/12/03）
+  # Claudeの定期実行（平日 9:20・11:20・13:20・15:20）が cloud/kick.txt を書き換えて送ると、ここが動く。
+  # （Claudeのクラウドからは株価サイトに届かないため、判定そのものはGitHubで行う。GitHubの定期実行は遅れ・抜けが多かったので外した。2026/12/03）
+  push:
+    branches: [main]
+    paths: [cloud/kick.txt]
   workflow_dispatch:
     inputs:
       force:
